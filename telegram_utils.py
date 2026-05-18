@@ -22,6 +22,11 @@ async def linker(message: types.Message):
         f.write(chat_id)
     await message.reply(f"Chat ID {chat_id} saved!")
 
+async def send_message(text):
+    with open("id.txt") as f:
+        chat_id = int(f.read())
+    await bot.send_message(chat_id=chat_id, text=f"{text}")
+
 async def main():
     await dp.start_polling(bot)
 

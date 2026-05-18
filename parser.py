@@ -3,6 +3,7 @@ from time import sleep
 from dotenv import load_dotenv
 import os
 import hashlib
+from telegram_utils import send_message
 
 load_dotenv()  
 
@@ -23,7 +24,7 @@ def parse(URL):
     if previous_response != data2:
         with open("response_hash.txt", "w") as f:
             f.write(data2)
-        return "ПОЯВИЛАСЬ НОВОСТЬ НА САЙТЕ АВТЕТЬ"
+        send_message("ПОЯВИЛАСЬ ЧЕТА НА САЙТЕ АТВЕТЬ")
     else:
         previous_response = data2
     
